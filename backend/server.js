@@ -16,6 +16,9 @@ app.use(cors({
 
 app.use(express.json());
 
+// Trust Render Proxy
+app.set("trust proxy", 1);
+
 // Session Configuration
 app.use(session({
     secret: process.env.SESSION_SECRET,
@@ -23,8 +26,8 @@ app.use(session({
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
-        secure: false,
-        sameSite: "lax",
+        secure: true,
+        sameSite: "none",
         maxAge: 24 * 60 * 60 * 1000
     }
 }));
