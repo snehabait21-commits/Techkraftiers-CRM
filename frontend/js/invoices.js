@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:5000/api/invoices";
+const API_URL = "https://techkraftiers-crm-backend.onrender.com/api/invoices";
 
 let allInvoices = [];
 
@@ -6,7 +6,7 @@ let allInvoices = [];
 let allAcceptedQuotations = [];
 let editingInvoiceId = null;
 
-const QUOTATIONS_API_URL = "http://127.0.0.1:5000/api/quotations";
+const QUOTATIONS_API_URL = "https://techkraftiers-crm-backend.onrender.com/api/quotations";
 
 
 

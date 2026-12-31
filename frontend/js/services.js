@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:5000/api/services";
+const API_URL = "https://techkraftiers-crm-backend.onrender.com/api/services";
 
 let allServices = [];
 let editingServiceId = null;

@@ -30,7 +30,7 @@ function formatCurrency(value) {
 async function loadAnalytics() {
     try {
         const response = await fetch(
-            "http://127.0.0.1:5000/api/leads/analytics",
+            "https://techkraftiers-crm-backend.onrender.com/api/leads/analytics",
             {
                 method: "GET",
                 credentials: "include"
@@ -81,7 +81,7 @@ async function loadActivityAnalytics() {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:5000/api/activities/analytics",
+            "https://techkraftiers-crm-backend.onrender.com/api/activities/analytics",
             {
                 method: "GET",
                 credentials: "include"
