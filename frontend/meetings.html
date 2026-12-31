@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meetings | Techkraftiers CRM</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/meetings.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="sidebar-brand">
+        TECHKRAFTIERS
+        <span>BUSINESS CRM</span>
+    </div>
+
+    <div class="nav-heading">OVERVIEW</div>
+    <a href="dashboard.html" class="nav-link">▦ &nbsp; Dashboard</a>
+
+    <div class="nav-heading">SALES</div>
+    <a href="leads.html" class="nav-link">♙ &nbsp; Leads</a>
+    <a href="pipeline.html" class="nav-link">⇄ &nbsp; Sales Pipeline</a>
+    <a href="followups.html" class="nav-link">◷ &nbsp; Follow-ups</a>
+    <a href="quotations.html" class="nav-link">▤ &nbsp; Quotations</a>
+    <a href="meetings.html" class="nav-link">▣ &nbsp; Meetings</a>
+    <a href="deals.html" class="nav-link">◇ &nbsp; Deals</a>
+
+    <div class="nav-heading">CLIENTS & SERVICES</div>
+    <a href="clients.html" class="nav-link">♧ &nbsp; Clients</a>
+    <a href="services.html" class="nav-link">▣ &nbsp; Services</a>
+    <a href="invoices.html" class="nav-link">₹ &nbsp; Invoices</a>
+
+    <div class="nav-heading">TEAM & REPORTS</div>
+    <a href="team.html" class="nav-link">♟ &nbsp; Sales Team</a>
+    <a href="analytics.html" class="nav-link">▥ &nbsp; Analytics</a>
+
+    <div class="nav-heading">SYSTEM</div>
+    <a href="#" class="nav-link">⚙ &nbsp; Settings</a>
+
+</aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h3>Meetings</h3>
+                <p>Manage your client meetings and appointments.</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <span id="userName">Loading...</span>
+
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="meetings-page">
+
+            <div class="meetings-heading">
+
+                <div>
+                    <h1>Meetings & Appointments</h1>
+                    <p>Plan, schedule and track your business meetings.</p>
+                </div>
+
+                <button class="primary-btn" id="addMeetingBtn">
+                    <i class="fas fa-plus"></i>
+                    Schedule Meeting
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="meeting-stats-grid">
+
+                <div class="meeting-stat-card">
+                    <div class="meeting-stat-icon green">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Meetings</p>
+                        <h2 id="totalMeetings">0</h2>
+                    </div>
+                </div>
+
+
+                <div class="meeting-stat-card">
+                    <div class="meeting-stat-icon lime">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+
+                    <div>
+                        <p>Today's Meetings</p>
+                        <h2 id="todayMeetings">0</h2>
+                    </div>
+                </div>
+
+
+                <div class="meeting-stat-card">
+                    <div class="meeting-stat-icon blue">
+                        <i class="fas fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <p>Upcoming Meetings</p>
+                        <h2 id="upcomingMeetings">0</h2>
+                    </div>
+                </div>
+
+
+                <div class="meeting-stat-card">
+                    <div class="meeting-stat-icon purple">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+
+                    <div>
+                        <p>Completed Meetings</p>
+                        <h2 id="completedMeetings">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- FILTERS -->
+            <div class="meetings-toolbar">
+
+                <div class="meeting-search">
+                    <i class="fas fa-search"></i>
+                    <input
+                        type="text"
+                        id="meetingSearch"
+                        placeholder="Search meetings..."
+                    >
+                </div>
+
+                <select id="meetingStatusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="Scheduled">Scheduled</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                    <option value="Rescheduled">Rescheduled</option>
+                </select>
+
+                <select id="meetingTypeFilter">
+                    <option value="">All Meeting Types</option>
+                    <option value="Online">Online</option>
+                    <option value="In Person">In Person</option>
+                    <option value="Phone">Phone</option>
+                </select>
+
+                <button class="refresh-btn" id="refreshMeetingsBtn">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <!-- MEETINGS TABLE -->
+            <div class="meetings-table-card">
+
+                <div class="meetings-table-heading">
+                    <div>
+                        <h3>All Meetings</h3>
+                        <p>View and manage your scheduled appointments.</p>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="meetings-table">
+
+                        <thead>
+                            <tr>
+                                <th>Meeting</th>
+                                <th>Lead / Client</th>
+                                <th>Date & Time</th>
+                                <th>Meeting Type</th>
+                                <th>Assigned To</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="meetingsTableBody">
+
+                            <tr>
+                                <td colspan="7" class="empty-cell">
+                                    Loading meetings...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div id="meetingMessage" class="meeting-message"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT MEETING MODAL -->
+<div class="meeting-modal-overlay" id="meetingModal">
+
+    <div class="meeting-modal">
+
+        <div class="meeting-modal-header">
+
+            <div>
+                <h2 id="meetingModalTitle">Schedule Meeting</h2>
+                <p>Add meeting details below.</p>
+            </div>
+
+            <button type="button" class="modal-close-btn" id="closeMeetingModal">
+                <i class="fas fa-times"></i>
+            </button>
+
+        </div>
+
+
+        <form id="meetingForm">
+
+            <div class="meeting-form-grid">
+
+                <div class="form-group full-width">
+                    <label>Meeting Title *</label>
+                    <input
+                        type="text"
+                        id="meetingTitle"
+                        placeholder="e.g. Client Discussion"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label>Related Lead</label>
+                    <select id="meetingLead">
+                        <option value="">No Lead Selected</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Related Client</label>
+                    <select id="meetingClient">
+                        <option value="">No Client Selected</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Meeting Date *</label>
+                    <input type="date" id="meetingDate" required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Meeting Type *</label>
+                    <select id="meetingType" required>
+                        <option value="Online">Online</option>
+                        <option value="In Person">In Person</option>
+                        <option value="Phone">Phone</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+    <label>Start Time *</label>
+    <div class="time-input-group">
+        <input type="text" id="meetingStartTime"
+               placeholder="03:30" maxlength="5"
+               pattern="(0[1-9]|1[0-2]):[0-5][0-9]"
+               required>
+        <select id="meetingStartPeriod">
+            <option value="AM">AM</option>
+            <option value="PM">PM</option>
+        </select>
+    </div>
+</div>
+
+
+                <div class="form-group">
+    <label>End Time *</label>
+    <div class="time-input-group">
+        <input type="text" id="meetingEndTime"
+               placeholder="03:50" maxlength="5"
+               pattern="(0[1-9]|1[0-2]):[0-5][0-9]"
+               required>
+        <select id="meetingEndPeriod">
+            <option value="AM">AM</option>
+            <option value="PM">PM</option>
+        </select>
+    </div>
+</div>
+
+
+                <div class="form-group full-width" id="meetingLinkGroup">
+                    <label>Online Meeting Link</label>
+                    <input
+                        type="url"
+                        id="meetingLink"
+                        placeholder="https://meet.google.com/..."
+                    >
+                </div>
+
+
+                <div class="form-group full-width" id="meetingLocationGroup">
+                    <label>Meeting Location</label>
+                    <input
+                        type="text"
+                        id="meetingLocation"
+                        placeholder="Enter meeting location"
+                    >
+                </div>
+
+
+                <div class="form-group full-width">
+                    <label>Assigned Sales Executive</label>
+                    <select id="meetingAssignedTo">
+                        <option value="">Assign to yourself</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group full-width">
+                    <label>Meeting Agenda</label>
+                    <textarea
+                        id="meetingAgenda"
+                        rows="3"
+                        placeholder="Enter meeting agenda or notes..."
+                    ></textarea>
+                </div>
+
+
+                <div class="form-group full-width" id="meetingStatusGroup">
+                    <label>Meeting Status</label>
+                    <select id="meetingStatus">
+                        <option value="Scheduled">Scheduled</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                        <option value="Rescheduled">Rescheduled</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <div class="meeting-modal-actions">
+
+                <button type="button" class="cancel-btn" id="cancelMeetingBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn" id="saveMeetingBtn">
+                    <i class="fas fa-calendar-check"></i>
+                    Save Meeting
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="js/meetings.js"></script>
+
+</body>
+</html>

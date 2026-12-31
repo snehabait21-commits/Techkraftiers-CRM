@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deals | Techkraftiers CRM</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/deals.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="crm-layout">
+
+   
+<!-- SIDEBAR - MATCHING LEADS PAGE -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+        TECHKRAFTIERS
+        <span>BUSINESS CRM</span>
+    </div>
+
+    <div class="nav-heading">OVERVIEW</div>
+    <a href="dashboard.html" class="nav-link">▦ &nbsp; Dashboard</a>
+
+    <div class="nav-heading">SALES</div>
+    <a href="leads.html" class="nav-link">♙ &nbsp; Leads</a>
+    <a href="pipeline.html" class="nav-link">⇄ &nbsp; Sales Pipeline</a>
+    <a href="followups.html" class="nav-link">◷ &nbsp; Follow-ups</a>
+    <a href="quotations.html" class="nav-link">▤ &nbsp; Quotations</a>
+    <a href="meetings.html" class="nav-link">▣ &nbsp; Meetings</a>
+    <a href="deals.html" class="nav-link active">◇ &nbsp; Deals</a>
+
+    <div class="nav-heading">CLIENTS & SERVICES</div>
+    <a href="clients.html" class="nav-link">♧ &nbsp; Clients</a>
+    <a href="services.html" class="nav-link">▣ &nbsp; Services</a>
+    <a href="invoices.html" class="nav-link">₹ &nbsp; Invoices</a>
+
+    <div class="nav-heading">TEAM & REPORTS</div>
+    <a href="team.html" class="nav-link">♟ &nbsp; Sales Team</a>
+    <a href="analytics.html" class="nav-link">▥ &nbsp; Analytics</a>
+
+    <div class="nav-heading">SYSTEM</div>
+    <a href="#" class="nav-link">⚙ &nbsp; Settings</a>
+
+</aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Deals</h1>
+                <p>Manage and track your business opportunities.</p>
+            </div>
+
+            <button class="primary-btn" id="addDealBtn">
+                <i class="fa-solid fa-plus"></i> Add New Deal
+            </button>
+        </header>
+
+        <!-- DEAL STATISTICS -->
+        <section class="deal-stats">
+
+            <div class="deal-stat-card">
+                <div>
+                    <p>Total Deals</p>
+                    <h2 id="totalDeals">0</h2>
+                </div>
+                <i class="fa-solid fa-handshake"></i>
+            </div>
+
+            <div class="deal-stat-card">
+                <div>
+                    <p>Open Deals</p>
+                    <h2 id="openDeals">0</h2>
+                </div>
+                <i class="fa-solid fa-folder-open"></i>
+            </div>
+
+            <div class="deal-stat-card">
+                <div>
+                    <p>Won Deals</p>
+                    <h2 id="wonDeals">0</h2>
+                </div>
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+
+            <div class="deal-stat-card">
+                <div>
+                    <p>Total Deal Value</p>
+                    <h2 id="totalDealValue">₹0</h2>
+                </div>
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+            </div>
+
+        </section>
+
+        <!-- DEAL TABLE -->
+        <section class="deals-container">
+
+            <div class="deals-toolbar">
+                <h2>All Deals</h2>
+
+                <input
+                    type="text"
+                    id="dealSearch"
+                    placeholder="Search deals..."
+                >
+            </div>
+
+            <div class="table-responsive">
+                <table class="deals-table">
+
+                    <thead>
+                        <tr>
+                            <th>Deal Name</th>
+                            <th>Company</th>
+                            <th>Deal Value</th>
+                            <th>Stage</th>
+                            <th>Closing Date</th>
+                            <th>Assigned To</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dealTableBody">
+                        <tr>
+                            <td colspan="7">Loading deals...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+<!-- ADD / EDIT DEAL MODAL -->
+<div class="modal-overlay" id="dealModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="dealModalTitle">Add New Deal</h2>
+                <p>Enter your business opportunity details.</p>
+            </div>
+            <button type="button" class="modal-close" id="closeDealModal">
+                &times;
+            </button>
+        </div>
+
+        <form id="dealForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Deal Name *</label>
+                    <input type="text" id="dealName" required placeholder="Website Development Project">
+                </div>
+
+                <div class="form-group">
+                    <label>Company Name *</label>
+                    <input type="text" id="companyName" required placeholder="Company name">
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Person</label>
+                    <input type="text" id="contactPerson" placeholder="Contact person">
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="dealEmail" placeholder="Email address">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" id="dealPhone" placeholder="Phone number">
+                </div>
+
+                <div class="form-group">
+                    <label>Service Interested</label>
+                    <input type="text" id="serviceInterested" placeholder="e.g. Web Development">
+                </div>
+
+                <div class="form-group">
+                    <label>Deal Value (₹) *</label>
+                    <input type="number" id="dealValue" min="0" required placeholder="50000">
+                </div>
+
+                <div class="form-group">
+                    <label>Deal Stage</label>
+                    <select id="dealStage">
+                        <option value="Qualification">Qualification</option>
+                        <option value="Proposal">Proposal</option>
+                        <option value="Negotiation">Negotiation</option>
+                        <option value="Won">Won</option>
+                        <option value="Lost">Lost</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Expected Closing Date</label>
+                    <input type="date" id="closingDate">
+                </div>
+
+                <div class="form-group" id="assignedToGroup">
+                    <label>Assign To</label>
+                    <select id="assignedTo">
+                        <option value="">Select Sales Executive</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Notes</label>
+                    <textarea id="dealNotes" rows="3" placeholder="Additional details..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelDealBtn">Cancel</button>
+                <button type="submit" class="primary-btn" id="saveDealBtn">Save Deal</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+    </main>
+
+</div>
+
+<script src="js/deals.js"></script>
+
+</body>
+</html>

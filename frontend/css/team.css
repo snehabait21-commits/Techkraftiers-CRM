@@ -1,0 +1,340 @@
+
+/* =====================================
+   SALES TEAM PAGE
+===================================== */
+
+.team-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 28px 0;
+}
+
+.team-stat-card {
+    background: #ffffff;
+    border: 1px solid #e5ebe5;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(8, 44, 32, 0.04);
+    transition: 0.25s ease;
+}
+
+.team-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(8, 44, 32, 0.08);
+}
+
+.team-stat-card span {
+    color: #718078;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.team-stat-card h2 {
+    color: #172B22;
+    font-size: 30px;
+    margin: 12px 0 5px;
+    font-weight: 800;
+}
+
+.team-stat-card small {
+    color: #718078;
+    font-size: 12px;
+}
+
+.team-table-card {
+    background: #ffffff;
+    border: 1px solid #e5ebe5;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(8, 44, 32, 0.04);
+}
+
+.team-table-card .table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.team-table-card .table-heading h2 {
+    color: #172B22;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.team-table-card .table-heading p {
+    color: #718078;
+    font-size: 13px;
+}
+
+#teamCount {
+    background: #edf5ed;
+    color: #0E4935;
+    padding: 8px 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.employee-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.employee-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: #edf5ed;
+    color: #0E4935;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.employee-name {
+    color: #172B22;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.employee-role {
+    color: #718078;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.account-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.account-status.active {
+    background: #e7f8ef;
+    color: #16834b;
+}
+
+.account-status.inactive {
+    background: #fff0f0;
+    color: #d33c3c;
+}
+
+.team-action-btn {
+    border: 1px solid #dce8df;
+    background: #f4f7f3;
+    color: #0E4935;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.team-action-btn:hover {
+    background: #0E4935;
+    color: #ffffff;
+}
+
+.team-action-btn.deactivate {
+    background: #fff0f0;
+    border-color: #ffd3d3;
+    color: #d93636;
+}
+
+.team-action-btn.deactivate:hover {
+    background: #d93636;
+    color: #ffffff;
+}
+
+.team-action-btn.activate {
+    background: #e7f8ef;
+    border-color: #c4ead5;
+    color: #16834b;
+}
+
+.team-action-btn.activate:hover {
+    background: #16834b;
+    color: #ffffff;
+}
+
+#teamModal .lead-modal {
+    max-width: 540px;
+}
+
+/* =====================================
+   SIDEBAR - FOREST GREEN PREMIUM
+===================================== */
+
+.crm-layout .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 255px;
+    min-width: 255px;
+    height: 100vh;
+    background: #082C20 !important;
+    color: #FFFFFF;
+    padding: 25px 18px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.sidebar-brand {
+    padding: 5px 12px 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    margin-bottom: 25px;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.sidebar-brand span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #B7F34A;
+    margin-top: 5px;
+}
+
+.nav-heading {
+    color: #82978C;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    margin: 20px 12px 7px;
+}
+
+.sidebar .nav-link {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 8px;
+    color: #B8C8BE;
+    background: transparent;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    border-left: none;
+    transition: 0.2s ease;
+}
+
+.sidebar .nav-link:hover {
+    background: #155B42;
+    color: #FFFFFF;
+}
+
+.sidebar .nav-link.active {
+    background: #0E4935;
+    color: #B7F34A;
+    border-left: 3px solid #B7F34A;
+}
+
+/* =====================================
+   MAIN CONTENT LAYOUT
+===================================== */
+
+.crm-layout .main-content {
+    margin-left: 255px;
+    min-height: 100vh;
+    width: calc(100% - 255px);
+    background: #F4F7F3;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+    .team-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .crm-layout .sidebar {
+        left: -255px;
+        transition: left 0.3s ease;
+    }
+
+    .crm-layout .sidebar.open {
+        left: 0;
+    }
+
+    .crm-layout .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .team-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .team-table-card {
+        padding: 15px;
+    }
+
+    .team-table-card .table-heading {
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+/* FINAL TEAM PAGE LAYOUT FIX */
+
+body {
+    margin: 0;
+    background: #F4F7F3;
+}
+
+.crm-layout {
+    display: block !important;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.crm-layout > .sidebar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 255px !important;
+    min-width: 255px;
+    height: 100vh;
+    background: #082C20 !important;
+    padding: 25px 18px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.crm-layout > .main-content {
+    display: block;
+    margin-left: 255px !important;
+    width: calc(100% - 255px) !important;
+    min-height: 100vh;
+    background: #F4F7F3;
+}
+
+@media (max-width: 768px) {
+    .crm-layout > .sidebar {
+        left: -255px !important;
+        transition: left 0.3s ease;
+    }
+
+    .crm-layout > .sidebar.open {
+        left: 0 !important;
+    }
+
+    .crm-layout > .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}

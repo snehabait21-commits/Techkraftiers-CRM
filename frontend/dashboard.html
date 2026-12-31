@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Techkraftiers CRM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            TECHKRAFTIERS
+            <span>BUSINESS CRM</span>
+        </div>
+
+        <div class="nav-heading">OVERVIEW</div>
+        <a href="dashboard.html" class="nav-link active">▦ &nbsp; Dashboard</a>
+
+        <div class="nav-heading">SALES</div>
+<a href="leads.html" class="nav-link">♙ &nbsp; Leads</a>
+<a href="pipeline.html" class="nav-link">⇄ &nbsp; Sales Pipeline</a>
+<a href="followups.html" class="nav-link">◷ &nbsp; Follow-ups</a>
+<a href="quotations.html" class="nav-link">▤ &nbsp; Quotations</a>
+<a href="meetings.html" class="nav-link">▣ &nbsp; Meetings</a>
+<a href="deals.html" class="nav-link">◇ &nbsp; Deals</a>
+
+        <div class="nav-heading">CLIENTS & SERVICES</div>
+        <a href="clients.html" class="nav-link">♧ &nbsp; Clients</a>
+        <a href="services.html" class="nav-link">▣ &nbsp; Services</a>
+        <a href="invoices.html" class="nav-link">₹ &nbsp; Invoices</a>
+
+        <div class="nav-heading">TEAM & REPORTS</div>
+        <a href="team.html" class="nav-link">♟ &nbsp; Sales Team</a>
+        <a href="analytics.html" class="nav-link">▥ &nbsp; Analytics</a>
+
+        <div class="nav-heading">SYSTEM</div>
+        <a href="#" class="nav-link">⚙ &nbsp; Settings</a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+<header class="topbar">
+
+    <div>
+        <h2>Dashboard</h2>
+    </div>
+
+    <div class="user-info">
+
+        <!-- NOTIFICATION BELL -->
+        <div class="notification-wrapper">
+
+            <button
+                class="notification-btn"
+                id="notificationBtn"
+                title="Notifications"
+                type="button"
+            >
+                <i class="notification-bell">🔔</i>
+                <span class="notification-count" id="notificationCount">0</span>
+            </button>
+
+            <!-- NOTIFICATION DROPDOWN -->
+            <div class="notification-dropdown" id="notificationDropdown">
+
+                <div class="notification-header">
+                    <div>
+                        <h3>Notifications</h3>
+                        <p id="notificationSubtitle">You have no notifications</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="markAllReadBtn"
+                        class="mark-read-btn"
+                    >
+                        Mark all read
+                    </button>
+                </div>
+
+                <div class="notification-list" id="notificationList">
+                    <div class="notification-empty">
+                        <span>♧</span>
+                        <p>No notifications yet</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <span id="userName">Loading...</span>
+
+        <button class="logout-btn" id="logoutBtn">
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+        <section class="dashboard-content">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading dashboard-welcome">
+
+                <div>
+                    <h1>Welcome back, <span id="welcomeName">Admin</span> 👋</h1>
+                    <p>Here's what's happening with your business today.</p>
+                </div>
+
+                <div class="dashboard-actions">
+                    <span id="currentDate"></span>
+                    <button id="refreshDashboard" class="refresh-btn">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- BUSINESS STATISTICS -->
+            <div class="section-heading" id="businessOverviewHeading">
+                <div>
+                    <h3>Business Overview</h3>
+                    <p>Your business at a glance</p>
+                </div>
+            </div>
+
+            <div class="stats-grid" id="businessOverviewGrid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Leads</span>
+                        <span class="stat-icon">♙</span>
+                    </div>
+                    <h2 id="totalLeads">0</h2>
+                    <small id="leadsDescription">All business enquiries</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>New Leads</span>
+                        <span class="stat-icon">✦</span>
+                    </div>
+                    <h2 id="newLeads">0</h2>
+                    <small id="newLeadsDescription">Recently received enquiries</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Active Deals</span>
+                        <span class="stat-icon">◇</span>
+                    </div>
+                    <h2 id="activeDeals">0</h2>
+                    <small id="activeDealsDescription">Deals currently in progress</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Won Deals</span>
+                        <span class="stat-icon">✓</span>
+                    </div>
+                    <h2 id="wonDeals">0</h2>
+                    <small id="wonDealsDescription">Successfully closed deals</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Clients</span>
+                        <span class="stat-icon">♧</span>
+                    </div>
+                    <h2 id="totalClients">0</h2>
+                    <small id="clientsDescription">Registered clients</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Deal Value</span>
+                        <span class="stat-icon">₹</span>
+                    </div>
+                    <h2 id="totalDealValue">₹0</h2>
+                    <small id="dealValueDescription">Value of all recorded deals</small>
+                </div>
+
+            </div>
+
+            <!-- UPCOMING MEETINGS -->
+            <section class="dashboard-section upcoming-meetings-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Upcoming Meetings</h2>
+                        <p>Keep track of your scheduled meetings</p>
+                    </div>
+
+                    <a href="meetings.html" class="view-all-btn">
+                        View All <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="meeting-dashboard-stats">
+                    <div class="meeting-mini-card">
+                        <div class="meeting-mini-icon">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <div>
+                            <h3 id="dashboardTodayMeetings">0</h3>
+                            <p>Today's Meetings</p>
+                        </div>
+                    </div>
+
+                    <div class="meeting-mini-card">
+                        <div class="meeting-mini-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div>
+                            <h3 id="dashboardUpcomingMeetings">0</h3>
+                            <p>Upcoming Meetings</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="next-meeting-card" id="dashboardNextMeeting">
+                    <div class="next-meeting-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+
+                    <div class="next-meeting-content">
+                        <h3>Loading next meeting...</h3>
+                        <p>Please wait</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RECENT ACTIVITY OVERVIEW -->
+            <section class="dashboard-section activity-dashboard-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Recent Activity</h2>
+                        <p>Track the latest interactions across your business</p>
+                    </div>
+
+                    <a href="leads.html" class="view-all-btn">
+                        View Leads <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="activity-dashboard-stats">
+
+                    <div class="activity-stat-card">
+                        <div class="activity-stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h3 id="dashboardTotalActivities">0</h3>
+                            <p>Total Activities</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-stat-card">
+                        <div class="activity-stat-icon call-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3 id="dashboardCalls">0</h3>
+                            <p>Calls</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-stat-card">
+                        <div class="activity-stat-icon email-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3 id="dashboardEmails">0</h3>
+                            <p>Emails</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-stat-card">
+                        <div class="activity-stat-icon meeting-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div>
+                            <h3 id="dashboardActivityMeetings">0</h3>
+                            <p>Meetings</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-stat-card">
+                        <div class="activity-stat-icon followup-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3 id="dashboardFollowUps">0</h3>
+                            <p>Follow-ups</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-stat-card">
+                        <div class="activity-stat-icon note-icon">
+                            <i class="fas fa-sticky-note"></i>
+                        </div>
+                        <div>
+                            <h3 id="dashboardNotes">0</h3>
+                            <p>Notes</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-panel recent-activity-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Latest Interactions</h3>
+                            <p>Your 10 most recent recorded activities</p>
+                        </div>
+                    </div>
+
+                    <div id="dashboardRecentActivities" class="dashboard-recent-activities">
+                        <p class="activity-empty">Loading recent activities...</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FINANCIAL OVERVIEW -->
+            <div class="section-heading" id="financialOverviewHeading">
+                <div>
+                    <h3>Financial Overview</h3>
+                    <p>Invoice and payment summary</p>
+                </div>
+            </div>
+
+            <div class="stats-grid financial-grid" id="financialOverviewGrid">
+
+                <div class="stat-card financial-card">
+                    <div class="stat-top">
+                        <span>Total Billed</span>
+                        <span class="stat-icon">₹</span>
+                    </div>
+                    <h2 id="totalBilled">₹0</h2>
+                    <small id="billedDescription">Total invoice amount</small>
+                </div>
+
+                <div class="stat-card financial-card">
+                    <div class="stat-top">
+                        <span>Amount Received</span>
+                        <span class="stat-icon">↗</span>
+                    </div>
+                    <h2 id="amountReceived">₹0</h2>
+                    <small id="receivedDescription">Payments collected</small>
+                </div>
+
+                <div class="stat-card financial-card">
+                    <div class="stat-top">
+                        <span>Pending Payments</span>
+                        <span class="stat-icon">◷</span>
+                    </div>
+                    <h2 id="pendingPayments">₹0</h2>
+                    <small id="pendingDescription">Outstanding invoice balance</small>
+                </div>
+
+                <div class="stat-card financial-card">
+                    <div class="stat-top">
+                        <span>Overdue Invoices</span>
+                        <span class="stat-icon">!</span>
+                    </div>
+                    <h2 id="overdueInvoices">0</h2>
+                    <small id="overdueDescription">Invoices past their due date</small>
+                </div>
+
+            </div>
+
+           
+<!-- VISUAL ANALYTICS -->
+<div class="section-heading">
+    <div>
+        <h3>Visual Analytics</h3>
+        <p>Monitor revenue and deal conversion performance</p>
+    </div>
+</div>
+
+<div class="charts-grid">
+
+    <!-- REVENUE ANALYTICS -->
+    <div class="dashboard-panel chart-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Monthly Revenue Trends</h3>
+                <p>Invoice value and amount paid, grouped by invoice creation month</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="revenueTrendChart"></canvas>
+        </div>
+    </div>
+
+    <!-- DEAL CONVERSION ANALYTICS -->
+    <div class="dashboard-panel chart-panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Deal Stage Distribution</h3>
+                <p>Number of deals in each sales stage</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="dealConversionChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<!-- LEAD CONVERSION FUNNEL -->
+<div class="section-heading">
+    <div>
+        <h3>Lead Conversion Funnel</h3>
+        <p>Understand how leads move through your sales process</p>
+    </div>
+</div>
+
+<div class="dashboard-panel funnel-panel">
+    <div class="panel-heading">
+        <div>
+            <h3>Lead Journey</h3>
+            <p>Lead distribution across each sales stage</p>
+        </div>
+    </div>
+
+    <div id="leadConversionFunnel" class="lead-funnel">
+        <p class="loading-cell">Loading lead funnel...</p>
+    </div>
+</div>
+
+            <!-- SALES ANALYTICS -->
+            <div class="section-heading" id="salesAnalyticsHeading">
+                <div>
+                    <h3>Sales Analytics</h3>
+                    <p>Understand your sales and lead performance</p>
+                </div>
+            </div>
+
+            <div class="charts-grid" id="salesAnalyticsGrid">
+
+                <div class="dashboard-panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Monthly Lead Growth</h3>
+                            <p>New leads received over the last six months</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="leadGrowthChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="dashboard-panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Lead Status Distribution</h3>
+                            <p>Current lead pipeline breakdown</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container doughnut-container">
+                        <canvas id="leadStatusChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RECENT LEADS -->
+            <div class="dashboard-panel" id="recentLeadsPanel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Leads</h3>
+                        <p>Latest business enquiries</p>
+                    </div>
+
+                    <a href="leads.html" class="view-all-link">View All →</a>
+                </div>
+
+                <!-- TEAM PERFORMANCE CHART -->
+<div class="team-chart-container">
+    <canvas id="teamPerformanceChart"></canvas>
+</div>
+
+                <div class="table-responsive">
+                    <table class="dashboard-table">
+
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Contact Person</th>
+                                <th>Service</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentLeadsTable">
+                            <tr>
+                                <td colspan="5" class="loading-cell">Loading recent leads...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- RECENT INVOICES -->
+            <div class="dashboard-panel" id="recentInvoicesPanel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Invoices</h3>
+                        <p>Latest billing and payment activity</p>
+                    </div>
+
+                    <a href="invoices.html" class="view-all-link">View All →</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="dashboard-table">
+
+                        <thead>
+                            <tr>
+                                <th>Invoice No.</th>
+                                <th>Company</th>
+                                <th>Total Amount</th>
+                                <th>Balance Due</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentInvoicesTable">
+                            <tr>
+                                <td colspan="5" class="loading-cell">Loading recent invoices...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- SALES TEAM PERFORMANCE -->
+            <div class="dashboard-panel" id="teamPerformancePanel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Sales Team Performance</h3>
+                        <p>Lead assignment and conversion overview</p>
+                    </div>
+
+                    <a href="team.html" class="view-all-link">View Team →</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="dashboard-table">
+
+                        <thead>
+                            <tr>
+                                <th>Sales Executive</th>
+                                <th>Assigned Leads</th>
+                                <th>Converted Leads</th>
+                                <th>Conversion Rate</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="teamPerformanceTable">
+                            <tr>
+                                <td colspan="4" class="loading-cell">Loading team performance...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+            <div id="dashboardMessage" class="dashboard-message"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

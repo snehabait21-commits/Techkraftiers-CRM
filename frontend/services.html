@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Techkraftiers CRM</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/services.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="crm-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            TECHKRAFTIERS
+            <span>BUSINESS CRM</span>
+        </div>
+
+        <div class="nav-heading">OVERVIEW</div>
+        <a href="dashboard.html" class="nav-link">▦ &nbsp; Dashboard</a>
+
+        <div class="nav-heading">SALES</div>
+        <a href="leads.html" class="nav-link">♙ &nbsp; Leads</a>
+        <a href="pipeline.html" class="nav-link">⇄ &nbsp; Sales Pipeline</a>
+        <a href="followups.html" class="nav-link">◷ &nbsp; Follow-ups</a>
+        <a href="quotations.html" class="nav-link">▤ &nbsp; Quotations</a>
+        <a href="meetings.html" class="nav-link">▣ &nbsp; Meetings</a>
+        <a href="deals.html" class="nav-link">◇ &nbsp; Deals</a>
+
+        <div class="nav-heading">CLIENTS & SERVICES</div>
+        <a href="clients.html" class="nav-link">♧ &nbsp; Clients</a>
+        <a href="services.html" class="nav-link active">▣ &nbsp; Services</a>
+        <a href="invoices.html" class="nav-link">₹ &nbsp; Invoices</a>
+
+        <div class="nav-heading">TEAM & REPORTS</div>
+        <a href="team.html" class="nav-link">♟ &nbsp; Sales Team</a>
+        <a href="analytics.html" class="nav-link">▥ &nbsp; Analytics</a>
+
+        <div class="nav-heading">SYSTEM</div>
+        <a href="#" class="nav-link">⚙ &nbsp; Settings</a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Services</h2>
+                <p>Manage your academy courses and business services.</p>
+            </div>
+
+            <button class="primary-btn" id="addServiceBtn">
+                <i class="fa-solid fa-plus"></i>
+                Add New Service
+            </button>
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="service-stats">
+
+            <div class="service-stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <p>Total Services</p>
+                <h2 id="totalServices">0</h2>
+            </div>
+
+            <div class="service-stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <p>Active Services</p>
+                <h2 id="activeServices">0</h2>
+            </div>
+
+            <div class="service-stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-circle-pause"></i></div>
+                <p>Inactive Services</p>
+                <h2 id="inactiveServices">0</h2>
+            </div>
+
+            <div class="service-stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                <p>Total Service Value</p>
+                <h2 id="totalServiceValue">₹0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- SERVICES TABLE -->
+        <section class="services-section">
+
+            <div class="section-header">
+                <div>
+                    <h3>All Services</h3>
+                    <p>View and manage your available services.</p>
+                </div>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="serviceSearch" placeholder="Search services...">
+                </div>
+            </div>
+
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Service Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Billing Type</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="servicesTableBody">
+                        <tr>
+                            <td colspan="6">Loading services...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT SERVICE MODAL -->
+<div class="modal-overlay" id="serviceModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add New Service</h2>
+                <p>Enter the service information below.</p>
+            </div>
+
+            <button type="button" class="close-modal" id="closeServiceModal">
+                &times;
+            </button>
+        </div>
+
+
+        <form id="serviceForm">
+
+            <div class="form-group">
+                <label>Service Name *</label>
+                <input type="text" id="serviceName" required placeholder="e.g. Data Science Advanced">
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="serviceCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Academy">Academy</option>
+                        <option value="IT Services">IT Services</option>
+                        <option value="Digital Marketing">Digital Marketing</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Price (₹) *</label>
+                    <input type="number" id="servicePrice" min="0" required placeholder="Enter price">
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="serviceDescription" rows="3" placeholder="Enter service description"></textarea>
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Billing Type</label>
+                    <select id="billingType">
+                        <option value="One Time">One Time</option>
+                        <option value="Monthly">Monthly</option>
+                        <option value="Yearly">Yearly</option>
+                        <option value="Custom">Custom</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="serviceStatus">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" id="cancelServiceBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn" id="saveServiceBtn">
+                    Save Service
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="js/services.js"></script>
+
+</body>
+</html>

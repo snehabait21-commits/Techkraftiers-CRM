@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Follow-ups | Techkraftiers CRM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/leads.css">
+    <link rel="stylesheet" href="css/followups.css">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+
+<div class="crm-layout">
+
+    
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+        TECHKRAFTIERS
+        <span>BUSINESS CRM</span>
+    </div>
+
+    <div class="nav-heading">OVERVIEW</div>
+    <a href="dashboard.html" class="nav-link">▦ &nbsp; Dashboard</a>
+
+    <div class="nav-heading">SALES</div>
+    <a href="leads.html" class="nav-link">♙ &nbsp; Leads</a>
+    <a href="pipeline.html" class="nav-link">⇄ &nbsp; Sales Pipeline</a>
+    <a href="followups.html" class="nav-link active">◷ &nbsp; Follow-ups</a>
+    <a href="quotations.html" class="nav-link">▤ &nbsp; Quotations</a>
+    <<a href="meetings.html" class="nav-link">▣ &nbsp; Meetings</a>
+    <a href="deals.html" class="nav-link">◇ &nbsp; Deals</a>
+
+    <div class="nav-heading">CLIENTS & SERVICES</div>
+    <a href="clients.html" class="nav-link">♧ &nbsp; Clients</a>
+    <a href="services.html" class="nav-link">▣ &nbsp; Services</a>
+    <a href="invoices.html" class="nav-link">₹ &nbsp; Invoices</a>
+
+    <div class="nav-heading">TEAM & REPORTS</div>
+    <a href="team.html" class="nav-link">♟ &nbsp; Sales Team</a>
+    <a href="analytics.html" class="nav-link">▥ &nbsp; Analytics</a>
+
+    <div class="nav-heading">SYSTEM</div>
+    <a href="#" class="nav-link">⚙ &nbsp; Settings</a>
+
+</aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button id="menuBtn" class="menu-btn">☰</button>
+
+            <div class="breadcrumb">
+                Dashboard / <strong>Follow-ups</strong>
+            </div>
+
+            <div class="topbar-profile">
+
+                <div class="profile-avatar" id="profileAvatar">A</div>
+
+                <span id="userName">Admin</span>
+
+                <button id="logoutBtn" class="logout-btn">
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">CUSTOMER RELATIONSHIP</span>
+                    <h1>Follow-ups</h1>
+                    <p>Stay connected with your prospects and never miss an opportunity.</p>
+                </div>
+
+                <a href="leads.html" class="primary-btn">
+                    + Add New Lead
+                </a>
+            </div>
+
+
+            <!-- FOLLOW-UP SUMMARY -->
+            <div class="followup-summary">
+
+                <div class="followup-stat">
+                    <span>Today's Follow-ups</span>
+                    <h2 id="todayCount">0</h2>
+                </div>
+
+                <div class="followup-stat">
+                    <span>Upcoming</span>
+                    <h2 id="upcomingCount">0</h2>
+                </div>
+
+                <div class="followup-stat">
+                    <span>Overdue</span>
+                    <h2 id="overdueCount">0</h2>
+                </div>
+
+                <div class="followup-stat">
+                    <span>No Follow-up Date</span>
+                    <h2 id="noDateCount">0</h2>
+                </div>
+
+            </div>
+
+
+            <!-- FILTER BUTTONS -->
+            <div class="followup-filters">
+
+                <button class="followup-filter active" data-filter="today">
+                    Today
+                </button>
+
+                <button class="followup-filter" data-filter="upcoming">
+                    Upcoming
+                </button>
+
+                <button class="followup-filter" data-filter="no-date">
+    No Date
+</button>
+
+                <button class="followup-filter" data-filter="all">
+                    All Follow-ups
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="followup-search">
+                <input
+                    type="text"
+                    id="followupSearch"
+                    placeholder="Search by customer, company or phone..."
+                >
+            </div>
+
+
+            <!-- FOLLOW-UP TABLE -->
+            <div class="followup-table-card">
+
+                <div class="followup-table-heading">
+                    <h3 id="followupTableTitle">Today's Follow-ups</h3>
+                    <span id="followupTotal">0 Records</span>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="leads-table">
+
+                        <thead>
+                            <tr>
+                                <th>CUSTOMER</th>
+                                <th>PHONE</th>
+                                <th>COMPANY</th>
+                                <th>SERVICE</th>
+                                <th>FOLLOW-UP DATE</th>
+                                <th>ASSIGNED TO</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="followupTableBody">
+                            <tr>
+                                <td colspan="8">Loading follow-ups...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="js/followups.js"></script>
+
+</body>
+</html>

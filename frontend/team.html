@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Team | Techkraftiers CRM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+   <link rel="stylesheet" href="css/leads.css">
+<link rel="stylesheet" href="css/team.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+
+<div class="crm-layout">
+
+  
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+        TECHKRAFTIERS
+        <span>BUSINESS CRM</span>
+    </div>
+
+    <div class="nav-heading">OVERVIEW</div>
+    <a href="dashboard.html" class="nav-link">▦ &nbsp; Dashboard</a>
+
+    <div class="nav-heading">SALES</div>
+    <a href="leads.html" class="nav-link">♙ &nbsp; Leads</a>
+    <a href="pipeline.html" class="nav-link">⇄ &nbsp; Sales Pipeline</a>
+    <a href="followups.html" class="nav-link">◷ &nbsp; Follow-ups</a>
+    <a href="quotations.html" class="nav-link">▤ &nbsp; Quotations</a>
+    <a href="meetings.html" class="nav-link">▣ &nbsp; Meetings</a>
+    <a href="deals.html" class="nav-link">◇ &nbsp; Deals</a>
+
+    <div class="nav-heading">CLIENTS & SERVICES</div>
+    <a href="clients.html" class="nav-link">♧ &nbsp; Clients</a>
+    <a href="services.html" class="nav-link">▣ &nbsp; Services</a>
+    <a href="invoices.html" class="nav-link">₹ &nbsp; Invoices</a>
+
+    <div class="nav-heading">TEAM & REPORTS</div>
+    <a href="team.html" class="nav-link active">♟ &nbsp; Sales Team</a>
+    <a href="analytics.html" class="nav-link">▥ &nbsp; Analytics</a>
+
+    <div class="nav-heading">SYSTEM</div>
+    <a href="#" class="nav-link">⚙ &nbsp; Settings</a>
+
+</aside>
+
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button id="menuBtn" class="menu-btn">☰</button>
+
+            <div class="breadcrumb">
+                Dashboard / <strong>Sales Team</strong>
+            </div>
+
+            <div class="topbar-profile">
+                <div class="profile-avatar">A</div>
+                <span id="userName">Admin</span>
+                <button id="logoutBtn" class="logout-btn">Logout</button>
+            </div>
+
+        </header>
+
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <span class="eyebrow">TEAM MANAGEMENT</span>
+                    <h1>Sales Team</h1>
+                    <p>Manage your sales executives and their accounts.</p>
+                </div>
+
+                <button class="primary-btn" id="openTeamModal">
+                    + Add Executive
+                </button>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="team-stats">
+
+                <div class="team-stat-card">
+                    <span>Total Executives</span>
+                    <h2 id="totalExecutives">0</h2>
+                    <small>Registered team members</small>
+                </div>
+
+                <div class="team-stat-card">
+                    <span>Active Members</span>
+                    <h2 id="activeExecutives">0</h2>
+                    <small>Currently active accounts</small>
+                </div>
+
+                <div class="team-stat-card">
+                    <span>Inactive Members</span>
+                    <h2 id="inactiveExecutives">0</h2>
+                    <small>Deactivated accounts</small>
+                </div>
+
+            </div>
+
+
+            <!-- TEAM TABLE -->
+            <div class="team-table-card">
+
+                <div class="table-heading">
+                    <div>
+                        <h2>Team Members</h2>
+                        <p>All registered sales executives</p>
+                    </div>
+
+                    <span id="teamCount">0 Members</span>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="leads-table">
+
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Email Address</th>
+                                <th>Role</th>
+                                <th>Account Status</th>
+                                <th>Joined Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="teamTableBody">
+                            <tr>
+                                <td colspan="6">Loading team members...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD EXECUTIVE MODAL -->
+<div class="modal-overlay" id="teamModal">
+
+    <div class="lead-modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">TEAM MANAGEMENT</span>
+                <h2>Add Sales Executive</h2>
+                <p>Create a new sales team account.</p>
+            </div>
+
+            <button class="close-btn" id="closeTeamModal">×</button>
+        </div>
+
+        <form id="teamForm">
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label>Full Name *</label>
+                    <input type="text" id="executiveName"
+                        placeholder="Enter full name" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Email Address *</label>
+                    <input type="email" id="executiveEmail"
+                        placeholder="Enter email address" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Temporary Password *</label>
+                    <input type="password" id="executivePassword"
+                        placeholder="Minimum 8 characters"
+                        minlength="8" required>
+                </div>
+
+            </div>
+
+            <div class="form-message" id="teamFormMessage"></div>
+
+            <div class="modal-footer">
+                <button type="button" class="secondary-btn" id="cancelTeamModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn" id="saveExecutiveBtn">
+                    Create Account
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="js/team.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,364 @@
+
+/* =========================================
+   TECHKRAFTIERS CRM - SALES PIPELINE
+   FOREST GREEN PREMIUM THEME
+========================================= */
+
+/* PIPELINE SUMMARY */
+
+.pipeline-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.pipeline-stat {
+    background: #FFFFFF;
+    padding: 22px;
+    border: 1px solid #E5EBE5;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(8, 44, 32, 0.04);
+    transition: 0.25s ease;
+}
+
+.pipeline-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(8, 44, 32, 0.08);
+}
+
+.pipeline-stat span {
+    color: #718078;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pipeline-stat h2 {
+    font-size: 27px;
+    margin: 12px 0 0;
+    color: #172B22;
+    font-weight: 700;
+}
+
+/* BOARD WRAPPER */
+
+.pipeline-board-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 15px;
+    scrollbar-width: thin;
+    scrollbar-color: #A9BBAE #EAF0E9;
+}
+
+.pipeline-board {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(260px, 1fr));
+    gap: 16px;
+    min-width: 1656px;
+    align-items: start;
+}
+
+/* PIPELINE COLUMN */
+
+.pipeline-column {
+    background: #EEF3ED;
+    border: 1px solid #E0E9DF;
+    border-radius: 13px;
+    min-height: 450px;
+    padding: 14px;
+}
+
+.pipeline-column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 4px 2px 13px;
+    border-bottom: 1px solid #D5E1D5;
+}
+
+.pipeline-column-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #172B22;
+}
+
+.pipeline-column-header span {
+    background: #DDEBD9;
+    color: #0E4935;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* LEAD CARDS */
+
+.pipeline-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 350px;
+}
+
+.pipeline-card {
+    background: #FFFFFF;
+    padding: 15px;
+    border: 1px solid #E5EBE5;
+    border-radius: 11px;
+    box-shadow: 0 3px 8px rgba(8, 44, 32, 0.04);
+    transition: 0.2s ease;
+}
+
+.pipeline-card:hover {
+    transform: translateY(-3px);
+    border-color: #B7D3B7;
+    box-shadow: 0 7px 18px rgba(8, 44, 32, 0.08);
+}
+
+.pipeline-card h4 {
+    margin: 0 0 5px;
+    color: #172B22;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pipeline-company {
+    display: block;
+    color: #718078;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.pipeline-card-detail {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 9px;
+    font-size: 12px;
+    color: #718078;
+}
+
+.pipeline-card-detail strong {
+    color: #30483A;
+    font-weight: 600;
+    text-align: right;
+}
+
+.pipeline-card .pipeline-value {
+    color: #16865A;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* EMPTY PIPELINE */
+
+.pipeline-empty {
+    text-align: center;
+    color: #82978C;
+    font-size: 12px;
+    padding: 30px 10px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px dashed #C7D6C8;
+    border-radius: 9px;
+}
+
+/* PIPELINE STATUS DROPDOWN */
+
+.pipeline-status-select {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px 12px;
+    border: 1px solid #D5E1D5;
+    border-radius: 8px;
+    background: #F8FBF7;
+    color: #0E4935;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.pipeline-status-select:focus {
+    border-color: #0E4935;
+    box-shadow: 0 0 0 3px rgba(14, 73, 53, 0.10);
+}
+
+.pipeline-status-select:hover {
+    border-color: #8DAF91;
+}
+
+/* FOREST GREEN PREMIUM SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 255px;
+    height: 100vh;
+    background: #082C20;
+    color: #FFFFFF;
+    padding: 25px 18px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.sidebar-brand {
+    padding: 5px 12px 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    margin-bottom: 25px;
+}
+
+.sidebar-brand h2 {
+    font-size: 22px;
+    margin: 0;
+    color: #FFFFFF;
+    font-weight: 800;
+}
+
+.sidebar-brand span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #B7F34A;
+    margin-top: 5px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-nav a {
+    display: block;
+    text-decoration: none;
+    color: #B8C8BE;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.sidebar-nav a:hover {
+    background: #155B42;
+    color: #FFFFFF;
+}
+
+.sidebar-nav a.active {
+    background: #0E4935;
+    color: #B7F34A;
+    border-left: 3px solid #B7F34A;
+}
+
+.nav-heading {
+    color: #82978C;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    margin: 20px 12px 7px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    margin-left: 255px;
+    min-height: 100vh;
+    width: calc(100% - 255px);
+    background: #F4F7F3;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .pipeline-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 500px) {
+    .pipeline-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .pipeline-stat {
+        padding: 18px;
+    }
+}
+
+/* MATCH DASHBOARD SIDEBAR DESIGN */
+
+.sidebar {
+    background: #082C20 !important;
+    color: #FFFFFF;
+}
+
+.sidebar-brand {
+    padding: 5px 12px 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    margin-bottom: 25px;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.sidebar-brand span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #B7F34A;
+    margin-top: 5px;
+}
+
+.nav-heading {
+    color: #82978C;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    margin: 20px 12px 7px;
+}
+
+.sidebar-nav a,
+.sidebar > .nav-link {
+    color: #B8C8BE;
+    background: transparent;
+    text-decoration: none;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.sidebar-nav a:hover,
+.sidebar > .nav-link:hover {
+    background: #155B42;
+    color: #FFFFFF;
+}
+
+.sidebar-nav a.active,
+.sidebar > .nav-link.active {
+    background: #0E4935;
+    color: #B7F34A;
+    border-left: 3px solid #B7F34A;
+}
+

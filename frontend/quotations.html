@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotations | Business CRM</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/quotations.css">
+</head>
+
+<body>
+
+<div class="crm-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>TECHKRAFTIERS</h2>
+            <span>BUSINESS CRM</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <div class="nav-heading">OVERVIEW</div>
+            <a href="dashboard.html" class="nav-link">▦ &nbsp; Dashboard</a>
+
+            <div class="nav-heading">SALES</div>
+            <a href="leads.html" class="nav-link">♙ &nbsp; Leads</a>
+            <a href="pipeline.html" class="nav-link">⇄ &nbsp; Sales Pipeline</a>
+            <a href="followups.html" class="nav-link">◷ &nbsp; Follow-ups</a>
+            <a href="quotations.html" class="nav-link active">▤ &nbsp; Quotations</a>
+            <a href="meetings.html" class="nav-link">▣ &nbsp; Meetings</a>
+            <a href="deals.html" class="nav-link">◇ &nbsp; Deals</a>
+
+            <div class="nav-heading">CLIENTS & SERVICES</div>
+            <a href="clients.html" class="nav-link">♧ &nbsp; Clients</a>
+            <a href="services.html" class="nav-link">▣ &nbsp; Services</a>
+            <a href="invoices.html" class="nav-link">₹ &nbsp; Invoices</a>
+
+            <div class="nav-heading">TEAM & REPORTS</div>
+            <a href="team.html" class="nav-link">♟ &nbsp; Sales Team</a>
+            <a href="analytics.html" class="nav-link">▥ &nbsp; Analytics</a>
+
+            <div class="nav-heading">SYSTEM</div>
+            <a href="#" class="nav-link">⚙ &nbsp; Settings</a>
+
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Quotations</h1>
+                <p>Create and manage quotations for your clients.</p>
+            </div>
+
+            <button class="primary-btn" id="addQuotationBtn">
+                + Create Quotation
+            </button>
+        </header>
+
+<!-- CREATE QUOTATION MODAL -->
+<div class="modal-overlay" id="quotationModal">
+
+    <div class="quotation-modal">
+
+        <div class="modal-header">
+            <div>
+                <h2>Create Quotation</h2>
+                <p>Prepare a professional quotation for your client.</p>
+            </div>
+
+            <button type="button" class="modal-close" id="closeQuotationModal">
+                &times;
+            </button>
+        </div>
+
+        <form id="quotationForm">
+
+            <div class="form-section">
+                <h3>Client Details</h3>
+
+                <label>Select Existing Lead (Optional)</label>
+                <select id="quotationLead">
+                    <option value="">-- Enter client manually --</option>
+                </select>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Company Name *</label>
+                        <input type="text" id="quotationCompany" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contact Person *</label>
+                        <input type="text" id="quotationContact" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="quotationEmail">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text" id="quotationPhone">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="items-heading">
+                    <h3>Quotation Items</h3>
+                    <button type="button" class="secondary-btn" id="addQuotationItem">
+                        + Add Item
+                    </button>
+                </div>
+
+                <div id="quotationItems">
+
+
+<div class="quotation-item-row">
+
+    <select class="item-service">
+        <option value="">Select a Service (Optional)</option>
+    </select>
+
+    <input type="text" class="item-description"
+        placeholder="Service / Item description" required>
+
+    <input type="number" class="item-quantity"
+        placeholder="Qty" min="1" value="1" required>
+
+    <input type="number" class="item-price"
+        placeholder="Unit Price (₹)" min="0" step="0.01" required>
+
+    <span class="item-total">₹0</span>
+
+    <button type="button" class="remove-item" title="Remove item">
+        &times;
+    </button>
+
+</div>
+
+
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Quotation Summary</h3>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Discount Amount (₹)</label>
+                        <input type="number" id="quotationDiscount"
+                            min="0" value="0" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label>GST (%)</label>
+                        <input type="number" id="quotationTax"
+                            min="0" max="100" value="18" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Valid Until *</label>
+                        <input type="date" id="quotationValidUntil" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="quotationStatus">
+                            <option value="Draft">Draft</option>
+                            <option value="Sent">Sent</option>
+                            <option value="Accepted">Accepted</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="quotation-totals">
+                    <div>
+                        <span>Subtotal</span>
+                        <strong id="quotationSubtotal">₹0</strong>
+                    </div>
+
+                    <div>
+                        <span>Discount</span>
+                        <strong id="quotationDiscountDisplay">₹0</strong>
+                    </div>
+
+                    <div>
+                        <span>GST</span>
+                        <strong id="quotationGSTDisplay">₹0</strong>
+                    </div>
+
+                    <div class="grand-total">
+                        <span>Total Amount</span>
+                        <strong id="quotationGrandTotal">₹0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <label>Additional Notes</label>
+                <textarea id="quotationNotes"
+                    rows="3" placeholder="Enter terms, conditions or additional notes..."></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelQuotation">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn" id="saveQuotationBtn">
+                    Save Quotation
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- QUOTATION PREVIEW MODAL -->
+<div class="modal-overlay" id="quotationPreviewModal">
+
+    <div class="quotation-preview-modal">
+
+        <div class="preview-toolbar">
+            <h2>Quotation Preview</h2>
+
+            <div class="preview-toolbar-actions">
+                <button type="button" class="primary-btn" id="printQuotationBtn">
+                    <i class="fa-solid fa-print"></i> Print / Save PDF
+                </button>
+
+                <button type="button" class="modal-close" id="closePreviewModal">
+                    &times;
+                </button>
+            </div>
+        </div>
+
+        <div id="quotationDocument" class="quotation-document">
+
+            <div class="document-header">
+                <div>
+                    <h1>TECHKRAFTIERS</h1>
+                    <p>BUSINESS SOLUTIONS</p>
+                    <span>Professional IT & Digital Services</span>
+                </div>
+
+                <div class="document-title">
+                    <h2>QUOTATION</h2>
+                    <p id="previewQuotationNumber">QT-0000</p>
+                </div>
+            </div>
+
+            <div class="document-divider"></div>
+
+            <div class="document-info-grid">
+                <div>
+                    <h4>QUOTATION FOR</h4>
+                    <h3 id="previewCompany"></h3>
+                    <p id="previewContact"></p>
+                    <p id="previewEmail"></p>
+                    <p id="previewPhone"></p>
+                </div>
+
+                <div class="document-date-info">
+                    <p><strong>Quotation Date:</strong> <span id="previewDate"></span></p>
+                    <p><strong>Valid Until:</strong> <span id="previewValidUntil"></span></p>
+                    <p><strong>Status:</strong> <span id="previewStatus"></span></p>
+                </div>
+            </div>
+
+            <table class="document-items-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Description</th>
+                        <th>Qty</th>
+                        <th>Unit Price</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody id="previewItemsBody"></tbody>
+            </table>
+
+            <div class="document-summary">
+                <div>
+                    <span>Subtotal</span>
+                    <strong id="previewSubtotal"></strong>
+                </div>
+
+                <div>
+                    <span>Discount</span>
+                    <strong id="previewDiscount"></strong>
+                </div>
+
+                <div>
+                    <span>GST</span>
+                    <strong id="previewGST"></strong>
+                </div>
+
+                <div class="document-grand-total">
+                    <span>Grand Total</span>
+                    <strong id="previewTotal"></strong>
+                </div>
+            </div>
+
+            <div class="document-notes">
+                <h4>Additional Notes / Terms</h4>
+                <p id="previewNotes">No additional notes.</p>
+            </div>
+
+            <div class="document-footer">
+                <p>Thank you for considering Techkraftiers!</p>
+                <strong>TECHKRAFTIERS</strong>
+                <span>Building Skills. Building Careers.</span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+        <!-- QUOTATION STATISTICS -->
+        <section class="quotation-stats">
+
+            <div class="quotation-stat-card">
+                <span>Total Quotations</span>
+                <h2 id="totalQuotations">0</h2>
+            </div>
+
+            <div class="quotation-stat-card">
+                <span>Draft</span>
+                <h2 id="draftQuotations">0</h2>
+            </div>
+
+            <div class="quotation-stat-card">
+                <span>Sent</span>
+                <h2 id="sentQuotations">0</h2>
+            </div>
+
+            <div class="quotation-stat-card">
+                <span>Accepted</span>
+                <h2 id="acceptedQuotations">0</h2>
+            </div>
+
+        </section>
+
+        <!-- QUOTATION TABLE -->
+        <section class="quotation-table-card">
+
+            <div class="quotation-table-header">
+                <div>
+                    <h3>All Quotations</h3>
+                    <p>Manage your business quotations.</p>
+                </div>
+
+                <input
+                    type="text"
+                    id="quotationSearch"
+                    placeholder="Search quotations..."
+                >
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="quotation-table">
+
+                    <thead>
+                        <tr>
+                            <th>Quotation ID</th>
+                            <th>Client</th>
+                            <th>Quotation Date</th>
+                            <th>Valid Until</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="quotationTableBody">
+                        <tr>
+                            <td colspan="7">No quotations available yet.</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+<script>
+    fetch("http://127.0.0.1:5000/api/auth/me", {
+        credentials: "include"
+    })
+    .then(response => response.json())
+    .then(data => {
+        window.crmUserRole = data.user?.role || data.role || "";
+    })
+    .catch(error => {
+        console.error("Unable to get user role:", error);
+    });
+</script>
+<script src="js/quotations.js"></script>
+
+</body>
+</html>

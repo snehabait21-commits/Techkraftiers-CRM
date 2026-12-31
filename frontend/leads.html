@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leads | Techkraftiers CRM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/leads.css">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+
+<div class="crm-layout">
+
+    
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+        TECHKRAFTIERS
+        <span>BUSINESS CRM</span>
+    </div>
+
+    <div class="nav-heading">OVERVIEW</div>
+    <a href="dashboard.html" class="nav-link">▦ &nbsp; Dashboard</a>
+
+    <div class="nav-heading">SALES</div>
+    <a href="leads.html" class="nav-link active">♙ &nbsp; Leads</a>
+    <a href="pipeline.html" class="nav-link">⇄ &nbsp; Sales Pipeline</a>
+    <a href="followups.html" class="nav-link">◷ &nbsp; Follow-ups</a>
+    <a href="quotations.html" class="nav-link">▤ &nbsp; Quotations</a>
+    <a href="meetings.html" class="nav-link">▣ &nbsp; Meetings</a>
+    <a href="deals.html" class="nav-link">◇ &nbsp; Deals</a>
+
+    <div class="nav-heading">CLIENTS & SERVICES</div>
+    <a href="clients.html" class="nav-link">♧ &nbsp; Clients</a>
+    <a href="services.html" class="nav-link">▣ &nbsp; Services</a>
+    <a href="invoices.html" class="nav-link">₹ &nbsp; Invoices</a>
+
+    <div class="nav-heading">TEAM & REPORTS</div>
+    <a href="team.html" class="nav-link">♟ &nbsp; Sales Team</a>
+    <a href="analytics.html" class="nav-link">▥ &nbsp; Analytics</a>
+
+    <div class="nav-heading">SYSTEM</div>
+    <a href="#" class="nav-link">⚙ &nbsp; Settings</a>
+
+</aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuBtn">☰</button>
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span>/</span>
+                <strong>Leads</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn" title="Notifications">
+                    ♧
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="profile">
+                    <div class="profile-avatar" id="profileAvatar">A</div>
+                    <div class="profile-info">
+                        <strong id="userName">Loading...</strong>
+                        <span>CRM Account</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <div class="page-heading">
+
+                <div>
+                    <span class="eyebrow">SALES MANAGEMENT</span>
+                    <h1>Leads Management</h1>
+                    <p>Track, manage and convert your business opportunities.</p>
+                </div>
+
+                <button class="primary-btn" id="openLeadModal">
+                    <span>+</span> Add New Lead
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Leads</span>
+                        <div class="stat-icon blue">♙</div>
+                    </div>
+                    <h2 id="totalLeads">0</h2>
+                    <p>All business enquiries</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>New Leads</span>
+                        <div class="stat-icon purple">✦</div>
+                    </div>
+                    <h2 id="newLeads">0</h2>
+                    <p>Recently received enquiries</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Contacted Leads</span>
+                        <div class="stat-icon orange">↗</div>
+                    </div>
+                    <h2 id="contactedLeads">0</h2>
+                    <p>Leads already contacted</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Converted Leads</span>
+                        <div class="stat-icon green">✓</div>
+                    </div>
+                    <h2 id="convertedLeads">0</h2>
+                    <p>Successfully converted</p>
+                </div>
+
+            </div>
+
+
+            <!-- LEADS TABLE SECTION -->
+            <div class="leads-container">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>All Leads</h2>
+                        <p>Manage and monitor your potential customers.</p>
+                    </div>
+
+                    <span class="lead-count" id="leadCount">0 Leads</span>
+                </div>
+
+
+                <!-- SEARCH AND FILTERS -->
+                <div class="toolbar">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search company, contact or phone..."
+                        >
+                    </div>
+
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="IT Services">IT Services</option>
+                        <option value="Digital Marketing">Digital Marketing</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="New">New</option>
+                        <option value="Contacted">Contacted</option>
+                        <option value="Interested">Interested</option>
+                        <option value="Follow-up">Follow-up</option>
+                        <option value="Converted">Converted</option>
+                        <option value="Lost">Lost</option>
+                    </select>
+
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="table-wrapper">
+
+                    <table class="leads-table">
+
+                        
+<thead>
+    <tr>
+        <th>LEAD / COMPANY</th>
+        <th>CONTACT DETAILS</th>
+        <th>SERVICE</th>
+        <th>SOURCE</th>
+        <th>STATUS</th>
+        <th>ASSIGNED TO</th>
+        <th>EST. VALUE</th>
+        <th>ACTIONS</th>
+    </tr>
+</thead>
+
+
+                        <tbody id="leadsTableBody">
+
+                            <tr>
+                                <td colspan="7" class="empty-state">
+                                    <div class="empty-icon">♙</div>
+                                    <h3>No leads found</h3>
+                                    <p>Add your first business enquiry to get started.</p>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT LEAD MODAL -->
+<div class="modal-overlay" id="leadModal">
+
+    <div class="lead-modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">CUSTOMER MANAGEMENT</span>
+                <h2 id="modalTitle">Add New Lead</h2>
+                <p>Enter the customer enquiry details below.</p>
+            </div>
+
+            <button class="close-btn" id="closeLeadModal">×</button>
+        </div>
+
+
+        <form id="leadForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" id="companyName" placeholder="Enter company name">
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Person <span>*</span></label>
+                    <input type="text" id="contactPerson" placeholder="Enter contact person" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="Enter email address">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number <span>*</span></label>
+                    <input type="tel" id="phone" placeholder="Enter phone number" required>
+                </div>
+
+                <!-- CLIENT INDUSTRY -->
+<div class="form-group">
+    <label>Client Industry <span>*</span></label>
+    <select id="clientIndustry" required>
+        <option value="">Select client industry</option>
+        <option value="Real Estate & Construction">Real Estate & Construction</option>
+        <option value="E-commerce & Online Shopping">E-commerce & Online Shopping</option>
+        <option value="Salon, Spa & Beauty">Salon, Spa & Beauty</option>
+        <option value="Education & Training">Education & Training</option>
+        <option value="Healthcare & Medical">Healthcare & Medical</option>
+        <option value="Food, Restaurant & Hospitality">Food, Restaurant & Hospitality</option>
+        <option value="Retail & Shopping">Retail & Shopping</option>
+        <option value="Manufacturing & Industrial">Manufacturing & Industrial</option>
+        <option value="Finance & Professional Services">Finance & Professional Services</option>
+        <option value="IT & Technology">IT & Technology</option>
+        <option value="Travel & Tourism">Travel & Tourism</option>
+        <option value="Automobile & Automotive">Automobile & Automotive</option>
+        <option value="Logistics & Transportation">Logistics & Transportation</option>
+        <option value="Fashion & Apparel">Fashion & Apparel</option>
+        <option value="Events & Entertainment">Events & Entertainment</option>
+        <option value="Agriculture & Farming">Agriculture & Farming</option>
+        <option value="NGOs & Non-profit Organisations">NGOs & Non-profit Organisations</option>
+        <option value="Digital Marketing & Advertising Agencies">Digital Marketing & Advertising Agencies</option>
+        <option value="Interior Design & Architecture">Interior Design & Architecture</option>
+        <option value="Other">Other</option>
+    </select>
+</div>
+
+<!-- BUSINESS CATEGORY -->
+<div class="form-group">
+    <label>Business Category <span>*</span></label>
+    <select id="serviceCategory" required>
+        <option value="">Select category</option>
+        <option value="IT Services">IT Services</option>
+        <option value="Digital Marketing">Digital Marketing</option>
+    </select>
+</div>
+
+                <div class="form-group">
+                    <label>Service Interested In <span>*</span></label>
+                    <select id="serviceInterested" required>
+                        <option value="">Select service</option>
+                    </select>
+                </div>
+
+<div class="form-group full-width" id="assignmentGroup">
+    <label>Assign To Sales Executive</label>
+    <select id="assignedTo">
+        <option value="">Select Sales Executive</option>
+    </select>
+</div>
+
+
+                <div class="form-group">
+                    <label>Lead Source</label>
+                    <select id="leadSource">
+                        <option value="Manual Entry">Manual Entry</option>
+                        <option value="Website">Website</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Google">Google</option>
+                        <option value="WhatsApp">WhatsApp</option>
+                        <option value="LinkedIn">LinkedIn</option>
+                        <option value="Referral">Referral</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Estimated Budget (₹)</label>
+                    <input type="number" id="estimatedValue" min="0" placeholder="Enter estimated budget">
+                </div>
+
+                <div class="form-group">
+                    <label>Lead Status</label>
+                    <select id="leadStatus">
+                        <option value="New">New</option>
+                        <option value="Contacted">Contacted</option>
+                        <option value="Interested">Interested</option>
+                        <option value="Follow-up">Follow-up</option>
+                        <option value="Converted">Converted</option>
+                        <option value="Lost">Lost</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Next Follow-up Date</label>
+                    <input type="date" id="nextFollowUp">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Additional Notes</label>
+                    <textarea id="notes" rows="4" placeholder="Enter customer requirements or enquiry details..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="form-message" id="formMessage"></div>
+
+            <div class="modal-footer">
+                <button type="button" class="secondary-btn" id="cancelLead">Cancel</button>
+                <button type="submit" class="primary-btn" id="saveLeadBtn">Save Lead</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- VIEW LEAD DETAILS MODAL -->
+<div class="modal-overlay" id="viewLeadModal">
+
+    <div class="lead-modal view-lead-modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">CUSTOMER INFORMATION</span>
+                <h2>Lead Details</h2>
+                <p>Complete information about this business enquiry.</p>
+            </div>
+
+            <button class="close-btn" id="closeViewModal">×</button>
+        </div>
+
+        <div class="lead-details-grid" id="viewLeadContent">
+        </div>
+
+
+<!-- ACTIVITY TIMELINE -->
+<div class="activity-section">
+
+    <div class="activity-section-header">
+        <div>
+            <h3>Activity Timeline</h3>
+            <p>Track all interactions with this lead.</p>
+        </div>
+    </div>
+
+    <!-- ADD NEW ACTIVITY -->
+    <form id="activityForm" class="activity-form">
+
+        <div class="activity-form-row">
+
+            <div class="form-group">
+                <label for="activityType">Activity Type</label>
+                <select id="activityType" required>
+                    <option value="">Select activity</option>
+                    <option value="Call">Call</option>
+                    <option value="Email">Email</option>
+                    <option value="Meeting">Meeting</option>
+                    <option value="Follow-up">Follow-up</option>
+                    <option value="Note">Note</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="activityTitle">Activity Title</label>
+                <input
+                    type="text"
+                    id="activityTitle"
+                    placeholder="e.g. Discussed project requirements"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label for="activityDescription">Description</label>
+            <textarea
+                id="activityDescription"
+                rows="2"
+                placeholder="Enter activity details..."
+            ></textarea>
+        </div>
+
+        <div class="activity-form-footer">
+            <span id="activityMessage"></span>
+            <button type="submit" id="saveActivityBtn">
+                + Add Activity
+            </button>
+        </div>
+
+    </form>
+
+    <!-- ACTIVITY LIST -->
+    <div id="activityTimeline" class="activity-timeline">
+        <p class="activity-empty">Select a lead to view its activities.</p>
+    </div>
+
+</div>
+
+
+        <div class="modal-footer">
+            <button type="button" class="secondary-btn" id="closeViewModalBtn">
+                Close
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/leads.js"></script>
+
+</body>
+</html>

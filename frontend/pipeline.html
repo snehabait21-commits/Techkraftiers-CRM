@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sales Pipeline | Techkraftiers CRM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/leads.css">
+    <link rel="stylesheet" href="css/pipeline.css">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+
+<div class="crm-layout">
+
+    
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+        TECHKRAFTIERS
+        <span>BUSINESS CRM</span>
+    </div>
+
+    <div class="nav-heading">OVERVIEW</div>
+    <a href="dashboard.html" class="nav-link">▦ &nbsp; Dashboard</a>
+
+    <div class="nav-heading">SALES</div>
+    <a href="leads.html" class="nav-link">♙ &nbsp; Leads</a>
+    <a href="pipeline.html" class="nav-link active">⇄ &nbsp; Sales Pipeline</a>
+    <a href="followups.html" class="nav-link">◷ &nbsp; Follow-ups</a>
+    <a href="quotations.html" class="nav-link">▤ &nbsp; Quotations</a>
+    <a href="meetings.html" class="nav-link">▣ &nbsp; Meetings</a>
+    <a href="deals.html" class="nav-link">◇ &nbsp; Deals</a>
+
+    <div class="nav-heading">CLIENTS & SERVICES</div>
+    <a href="clients.html" class="nav-link">♧ &nbsp; Clients</a>
+    <a href="services.html" class="nav-link">▣ &nbsp; Services</a>
+    <a href="invoices.html" class="nav-link">₹ &nbsp; Invoices</a>
+
+    <div class="nav-heading">TEAM & REPORTS</div>
+    <a href="team.html" class="nav-link">♟ &nbsp; Sales Team</a>
+    <a href="analytics.html" class="nav-link">▥ &nbsp; Analytics</a>
+
+    <div class="nav-heading">SYSTEM</div>
+    <a href="#" class="nav-link">⚙ &nbsp; Settings</a>
+
+</aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button id="menuBtn" class="menu-btn">☰</button>
+
+            <div class="breadcrumb">
+                Dashboard / <strong>Sales Pipeline</strong>
+            </div>
+
+            <div class="topbar-profile">
+
+                <div class="profile-avatar" id="profileAvatar">A</div>
+
+                <span id="userName">Admin</span>
+
+                <button id="logoutBtn" class="logout-btn">
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <div class="page-heading">
+
+                <div>
+                    <span class="eyebrow">SALES MANAGEMENT</span>
+                    <h1>Sales Pipeline</h1>
+                    <p>Track and manage your business enquiries through every sales stage.</p>
+                </div>
+
+                <a href="leads.html" class="primary-btn">
+                    + Add New Lead
+                </a>
+
+            </div>
+
+
+            <!-- PIPELINE SUMMARY -->
+            <div class="pipeline-summary">
+
+                <div class="pipeline-stat">
+                    <span>Total Leads</span>
+                    <h2 id="pipelineTotal">0</h2>
+                </div>
+
+                <div class="pipeline-stat">
+                    <span>In Progress</span>
+                    <h2 id="pipelineProgress">0</h2>
+                </div>
+
+                <div class="pipeline-stat">
+                    <span>Converted</span>
+                    <h2 id="pipelineConverted">0</h2>
+                </div>
+
+                <div class="pipeline-stat">
+                    <span>Lost</span>
+                    <h2 id="pipelineLost">0</h2>
+                </div>
+
+            </div>
+
+
+            <!-- PIPELINE BOARD -->
+            <div class="pipeline-board-wrapper">
+
+                <div class="pipeline-board" id="pipelineBoard">
+
+                    <div class="pipeline-column" data-status="New">
+                        <div class="pipeline-column-header">
+                            <h3>New</h3>
+                            <span id="countNew">0</span>
+                        </div>
+                        <div class="pipeline-cards" id="cardsNew"></div>
+                    </div>
+
+
+                    <div class="pipeline-column" data-status="Contacted">
+                        <div class="pipeline-column-header">
+                            <h3>Contacted</h3>
+                            <span id="countContacted">0</span>
+                        </div>
+                        <div class="pipeline-cards" id="cardsContacted"></div>
+                    </div>
+
+
+                    <div class="pipeline-column" data-status="Interested">
+                        <div class="pipeline-column-header">
+                            <h3>Interested</h3>
+                            <span id="countInterested">0</span>
+                        </div>
+                        <div class="pipeline-cards" id="cardsInterested"></div>
+                    </div>
+
+
+                    <div class="pipeline-column" data-status="Follow-up">
+                        <div class="pipeline-column-header">
+                            <h3>Follow-up</h3>
+                            <span id="countFollowUp">0</span>
+                        </div>
+                        <div class="pipeline-cards" id="cardsFollowUp"></div>
+                    </div>
+
+
+                    <div class="pipeline-column" data-status="Converted">
+                        <div class="pipeline-column-header">
+                            <h3>Converted</h3>
+                            <span id="countConverted">0</span>
+                        </div>
+                        <div class="pipeline-cards" id="cardsConverted"></div>
+                    </div>
+
+
+                    <div class="pipeline-column" data-status="Lost">
+                        <div class="pipeline-column-header">
+                            <h3>Lost</h3>
+                            <span id="countLost">0</span>
+                        </div>
+                        <div class="pipeline-cards" id="cardsLost"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="js/pipeline.js"></script>
+
+</body>
+</html>

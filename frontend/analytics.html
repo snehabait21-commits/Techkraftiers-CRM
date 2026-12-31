@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | Techkraftiers CRM</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/analytics.css">
+</head>
+
+<body>
+
+<div class="crm-layout">
+
+   
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+        <h2>TECHKRAFTIERS</h2>
+        <span>BUSINESS CRM</span>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <div class="nav-heading">OVERVIEW</div>
+        <a href="dashboard.html" class="nav-link">▦ &nbsp; Dashboard</a>
+
+        <div class="nav-heading">SALES</div>
+        <a href="leads.html" class="nav-link">♙ &nbsp; Leads</a>
+        <a href="pipeline.html" class="nav-link">▤ &nbsp; Sales Pipeline</a>
+        <a href="followups.html" class="nav-link">◷ &nbsp; Follow-ups</a>
+        <a href="meetings.html" class="nav-link">▣ &nbsp; Meetings</a>
+        <a href="deals.html" class="nav-link">◆ &nbsp; Deals</a>
+
+            <div class="nav-heading">CLIENTS & SERVICES</div>
+        <a href="clients.html" class="nav-link">♧ &nbsp; Clients</a>
+        <a href="quotations.html" class="nav-link">▧ &nbsp; Quotations</a>
+        <a href="invoices.html" class="nav-link">₹ &nbsp; Invoices</a>
+        <a href="services.html" class="nav-link">⚙ &nbsp; Services</a>
+        <a href="meetings.html" class="nav-link">▦ &nbsp; Meetings</a>
+
+        <div class="nav-heading">TEAM & REPORTS</div>
+        <a href="team.html" class="nav-link">♟ &nbsp; Sales Team</a>
+        <a href="analytics.html" class="nav-link active">▥ &nbsp; Analytics</a>
+
+    </nav>
+
+</aside>
+
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Analytics & Reports</h1>
+                <p>Track your business performance and sales growth.</p>
+            </div>
+        </header>
+
+        <!-- ANALYTICS CONTENT WILL BE ADDED NEXT -->
+
+        
+<!-- ANALYTICS DASHBOARD -->
+
+<section class="analytics-kpi-grid">
+
+    <div class="analytics-card">
+        <div class="analytics-card-top">
+            <span>Total Leads</span>
+            <span class="analytics-icon">♙</span>
+        </div>
+        <h2 id="totalLeads">--</h2>
+        <p>All registered leads</p>
+    </div>
+
+    <div class="analytics-card">
+        <div class="analytics-card-top">
+            <span>Converted Leads</span>
+            <span class="analytics-icon">✓</span>
+        </div>
+        <h2 id="convertedLeads">--</h2>
+        <p>Successfully converted</p>
+    </div>
+
+    <div class="analytics-card">
+        <div class="analytics-card-top">
+            <span>Conversion Rate</span>
+            <span class="analytics-icon">↗</span>
+        </div>
+        <h2 id="conversionRate">--</h2>
+        <p>Overall conversion percentage</p>
+    </div>
+
+    <div class="analytics-card">
+        <div class="analytics-card-top">
+            <span>Pipeline Value</span>
+            <span class="analytics-icon">₹</span>
+        </div>
+        <h2 id="pipelineValue">--</h2>
+        <p>Estimated active lead value</p>
+    </div>
+
+</section>
+
+<!-- ANALYTICS CHARTS -->
+
+<section class="analytics-charts-grid">
+
+    <div class="analytics-chart-card">
+        <div class="chart-header">
+            <div>
+                <h3>Leads by Status</h3>
+                <p>Distribution of your sales pipeline</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="statusChart"></canvas>
+        </div>
+    </div>
+
+    <div class="analytics-chart-card">
+        <div class="chart-header">
+            <div>
+                <h3>Monthly Lead Growth</h3>
+                <p>New leads generated over time</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="monthlyChart"></canvas>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- SERVICE & SOURCE ANALYTICS -->
+
+<section class="analytics-charts-grid">
+
+    <div class="analytics-chart-card">
+        <div class="chart-header">
+            <div>
+                <h3>Leads by Service</h3>
+                <p>Understand which services attract more enquiries</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="serviceChart"></canvas>
+        </div>
+    </div>
+
+    <div class="analytics-chart-card">
+        <div class="chart-header">
+            <div>
+                <h3>Leads by Source</h3>
+                <p>Discover where your leads come from</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="sourceChart"></canvas>
+        </div>
+    </div>
+
+</section>
+
+<!-- SALES TEAM PERFORMANCE -->
+
+<section class="analytics-chart-card team-performance-card">
+
+    <div class="chart-header">
+        <div>
+            <h3>Sales Team Performance</h3>
+            <p>Compare leads assigned and converted by each executive</p>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="teamChart"></canvas>
+    </div>
+
+</section>
+<!-- =====================================
+     ACTIVITY ANALYTICS
+===================================== -->
+
+<section class="analytics-kpi-grid activity-analytics-kpis">
+
+    <div class="analytics-card">
+        <div class="analytics-card-top">
+            <span>Total Activities</span>
+            <span class="analytics-icon">📊</span>
+        </div>
+        <h2 id="analyticsTotalActivities">0</h2>
+        <p>All recorded interactions</p>
+    </div>
+
+    <div class="analytics-card">
+        <div class="analytics-card-top">
+            <span>Total Calls</span>
+            <span class="analytics-icon">☎</span>
+        </div>
+        <h2 id="analyticsTotalCalls">0</h2>
+        <p>Customer calls</p>
+    </div>
+
+    <div class="analytics-card">
+        <div class="analytics-card-top">
+            <span>Total Emails</span>
+            <span class="analytics-icon">✉</span>
+        </div>
+        <h2 id="analyticsTotalEmails">0</h2>
+        <p>Email interactions</p>
+    </div>
+
+    <div class="analytics-card">
+        <div class="analytics-card-top">
+            <span>Meetings</span>
+            <span class="analytics-icon">🤝</span>
+        </div>
+        <h2 id="analyticsTotalMeetings">0</h2>
+        <p>Customer meetings</p>
+    </div>
+
+</section>
+
+<!-- ACTIVITY CHARTS -->
+
+<section class="analytics-charts-grid">
+
+    <div class="analytics-chart-card">
+        <div class="chart-header">
+            <div>
+                <h3>Activities by Type</h3>
+                <p>Calls, emails, meetings, follow-ups and notes</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="activityTypeChart"></canvas>
+        </div>
+    </div>
+
+    <div class="analytics-chart-card">
+        <div class="chart-header">
+            <div>
+                <h3>Monthly Activity Growth</h3>
+                <p>Track customer engagement over time</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="activityMonthlyChart"></canvas>
+        </div>
+    </div>
+
+</section>
+
+<!-- ACTIVITY SUMMARY -->
+
+<section class="analytics-chart-card activity-summary-card">
+
+    <div class="chart-header">
+        <div>
+            <h3>Activity Summary</h3>
+            <p>Overview of recorded customer interactions</p>
+        </div>
+    </div>
+
+    <div class="activity-summary-grid">
+
+        <div>
+            <span>Follow-ups</span>
+            <h2 id="analyticsTotalFollowUps">0</h2>
+        </div>
+
+        <div>
+            <span>Notes</span>
+            <h2 id="analyticsTotalNotes">0</h2>
+        </div>
+
+    </div>
+
+</section>
+    </main>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/analytics.js"></script>
+</body>
+</html>
