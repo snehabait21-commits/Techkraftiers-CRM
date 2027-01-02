@@ -276,6 +276,20 @@
                     <input type="tel" id="phone" placeholder="Enter phone number" required>
                 </div>
 
+                <!-- DESIGNATION -->
+<div class="form-group">
+    <label>Designation</label>
+    <input type="text" id="designation"
+           placeholder="e.g. Owner, Manager, Director">
+</div>
+
+<!-- ADDRESS -->
+<div class="form-group">
+    <label>Address</label>
+    <textarea id="address" rows="2"
+              placeholder="Enter company address..."></textarea>
+</div>
+
                 <!-- CLIENT INDUSTRY -->
 <div class="form-group">
     <label>Client Industry <span>*</span></label>
@@ -348,6 +362,38 @@
                     <label>Estimated Budget (₹)</label>
                     <input type="number" id="estimatedValue" min="0" placeholder="Enter estimated budget">
                 </div>
+                <!-- CALL STATUS -->
+<div class="form-group">
+    <label>Call Status</label>
+    <select id="callStatus">
+        <option value="">Select call status</option>
+        <option value="Connected">Connected</option>
+        <option value="Not Connected">Not Connected</option>
+        <option value="Busy">Busy</option>
+        <option value="Switched Off">Switched Off</option>
+        <option value="Call Back">Call Back</option>
+    </select>
+</div>
+
+<!-- WHATSAPP MESSAGE -->
+<div class="form-group">
+    <label>WhatsApp Message Sent</label>
+    <select id="whatsappSent">
+        <option value="">Select option</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+    </select>
+</div>
+
+<!-- WEBSITE -->
+<div class="form-group">
+    <label>Website Available</label>
+    <select id="websiteAvailable">
+        <option value="">Select option</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+    </select>
+</div>
 
                 <div class="form-group">
                     <label>Lead Status</label>
@@ -365,7 +411,12 @@
                     <label>Next Follow-up Date</label>
                     <input type="date" id="nextFollowUp">
                 </div>
-
+<!-- REQUIREMENT -->
+<div class="form-group full-width">
+    <label>Requirement</label>
+    <textarea id="requirement" rows="3"
+              placeholder="Describe the customer's requirements..."></textarea>
+</div>
                 <div class="form-group full-width">
                     <label>Additional Notes</label>
                     <textarea id="notes" rows="4" placeholder="Enter customer requirements or enquiry details..."></textarea>
