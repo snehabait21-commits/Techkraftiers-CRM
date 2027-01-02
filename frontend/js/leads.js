@@ -642,6 +642,18 @@ document.getElementById("leadForm").addEventListener("submit", async function (e
 
         phone: document.getElementById("phone").value.trim(),
 
+        designation: document.getElementById("designation").value.trim(),
+
+address: document.getElementById("address").value.trim(),
+
+callStatus: document.getElementById("callStatus").value,
+
+whatsappSent: document.getElementById("whatsappSent").value,
+
+websiteAvailable: document.getElementById("websiteAvailable").value,
+
+requirement: document.getElementById("requirement").value.trim(),
+
         serviceCategory: document.getElementById("serviceCategory").value,
 
         clientIndustry: document.getElementById("clientIndustry").value,
@@ -782,6 +794,36 @@ document.getElementById("leadsTableBody").addEventListener("click", async functi
             </div>
 
             <div class="lead-detail-item">
+    <span>Designation</span>
+    <strong>${escapeHTML(lead.designation || "N/A")}</strong>
+</div>
+
+<div class="lead-detail-item full-width">
+    <span>Address</span>
+    <strong>${escapeHTML(lead.address || "N/A")}</strong>
+</div>
+
+<div class="lead-detail-item">
+    <span>Call Status</span>
+    <strong>${escapeHTML(lead.callStatus || "N/A")}</strong>
+</div>
+
+<div class="lead-detail-item">
+    <span>WhatsApp Message Sent</span>
+    <strong>${escapeHTML(lead.whatsappSent || "N/A")}</strong>
+</div>
+
+<div class="lead-detail-item">
+    <span>Website Available</span>
+    <strong>${escapeHTML(lead.websiteAvailable || "N/A")}</strong>
+</div>
+
+<div class="lead-detail-item full-width">
+    <span>Requirement</span>
+    <strong>${escapeHTML(lead.requirement || "N/A")}</strong>
+</div>
+
+            <div class="lead-detail-item">
     <span>Client Industry</span>
     <strong>${escapeHTML(lead.clientIndustry || "N/A")}</strong>
 </div>
@@ -859,6 +901,24 @@ return;
         document.getElementById("email").value = lead.email || "";
 
         document.getElementById("phone").value = lead.phone || "";
+
+        document.getElementById("designation").value =
+    lead.designation || "";
+
+document.getElementById("address").value =
+    lead.address || "";
+
+document.getElementById("callStatus").value =
+    lead.callStatus || "";
+
+document.getElementById("whatsappSent").value =
+    lead.whatsappSent || "";
+
+document.getElementById("websiteAvailable").value =
+    lead.websiteAvailable || "";
+
+document.getElementById("requirement").value =
+    lead.requirement || "";
 
         document.getElementById("serviceCategory").value = lead.serviceCategory || "";
 

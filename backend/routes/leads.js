@@ -19,6 +19,17 @@ const allowedFields = [
     "contactPerson",
     "email",
     "phone",
+
+    // New lead information
+    "designation",
+    "address",
+    "callStatus",
+    "whatsappSent",
+    "websiteAvailable",
+    "requirement",
+
+    // Existing lead information
+    "clientIndustry",
     "serviceCategory",
     "serviceInterested",
     "leadSource",

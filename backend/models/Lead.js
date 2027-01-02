@@ -26,6 +26,55 @@ const leadSchema = new mongoose.Schema({
         trim: true
     },
 
+    // NEW: DESIGNATION
+    designation: {
+        type: String,
+        trim: true,
+        default: ""
+    },
+
+    // NEW: ADDRESS
+    address: {
+        type: String,
+        trim: true,
+        default: ""
+    },
+
+    // NEW: CALL STATUS
+    callStatus: {
+        type: String,
+        enum: [
+            "",
+            "Connected",
+            "Not Connected",
+            "Busy",
+            "Switched Off",
+            "Call Back"
+        ],
+        default: ""
+    },
+
+    // NEW: WHATSAPP MESSAGE SENT
+    whatsappSent: {
+        type: String,
+        enum: ["", "Yes", "No"],
+        default: ""
+    },
+
+    // NEW: WEBSITE AVAILABLE
+    websiteAvailable: {
+        type: String,
+        enum: ["", "Yes", "No"],
+        default: ""
+    },
+
+    // NEW: REQUIREMENT
+    requirement: {
+        type: String,
+        trim: true,
+        default: ""
+    },
+
     // CLIENT INDUSTRY
     clientIndustry: {
         type: String,
@@ -120,5 +169,5 @@ const leadSchema = new mongoose.Schema({
 }, {
     timestamps: true
 });
- 
+
 module.exports = mongoose.model("Lead", leadSchema);
